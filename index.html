@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Экосистема Aster of Asia и Kalinka Thailand</title>
+<style>
+:root{
+  --bg:#0A111F; --bg2:#0F1A2E; --card:#14213A; --card2:#1A2A47; --line:rgba(255,255,255,.09);
+  --text:#EEF2F8; --muted:#9DAEC8; --accent:#E9B872; --accent-soft:rgba(233,184,114,.14);
+  --ok:#3ECF8E; --pilot:#F5B54A; --next:#7FB2FF; --red:#D9304F;
+  --pad:clamp(20px,5vw,84px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+section{min-height:100vh;min-height:100svh;padding:clamp(64px,9vh,110px) var(--pad) clamp(48px,7vh,90px);scroll-snap-align:start;position:relative;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);overflow:hidden}
+section:nth-of-type(even){background:var(--bg2)}
+.wrap{width:100%;max-width:1240px;margin:0 auto;position:relative;z-index:1}
+.eyebrow{font-size:clamp(12px,1.1vw,15px);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:clamp(14px,2vh,22px);display:flex;align-items:center;gap:12px}
+.eyebrow .n{font-variant-numeric:tabular-nums;color:var(--muted);letter-spacing:.08em}
+h1{font-size:clamp(38px,6.6vw,96px);line-height:1.02;font-weight:750;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,62px);line-height:1.06;font-weight:720;letter-spacing:-.025em;text-wrap:balance;max-width:20ch}
+h2.wide{max-width:26ch}
+.lead{font-size:clamp(17px,1.75vw,25px);color:var(--muted);max-width:62ch;margin-top:clamp(16px,2.4vh,28px);text-wrap:pretty}
+.lead b,.lead strong{color:var(--text);font-weight:600}
+em.a{font-style:normal;color:var(--accent)}
+.glow{position:absolute;inset:auto;width:70vw;height:70vw;max-width:980px;max-height:980px;border-radius:50%;filter:blur(90px);opacity:.34;pointer-events:none;z-index:0}
+.glow.g1{background:radial-gradient(circle,#2B4E9B 0%,transparent 62%);top:-22%;right:-18%}
+.glow.g2{background:radial-gradient(circle,#8A5A22 0%,transparent 62%);bottom:-30%;left:-20%;opacity:.26}
+
+/* числа */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.4vw,20px);margin-top:clamp(28px,5vh,56px)}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2vw,28px)}
+.stat .v{font-size:clamp(30px,4.3vw,64px);font-weight:760;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;color:var(--text)}
+.stat .v small{font-size:.5em;color:var(--accent);font-weight:650;margin-left:.15em}
+.stat .l{margin-top:10px;color:var(--muted);font-size:clamp(13px,1.15vw,16px)}
+.note{margin-top:18px;font-size:13px;color:#6F819E}
+.facts{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:clamp(16px,2.6vh,26px);color:var(--muted);font-size:clamp(14.5px,1.25vw,18px)}
+.facts b{color:var(--accent);font-size:1.45em;font-weight:740;letter-spacing:-.02em;margin-right:6px;font-variant-numeric:tabular-nums}
+
+/* сетки */
+.grid{display:grid;gap:clamp(10px,1.3vw,18px);margin-top:clamp(24px,4vh,46px)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,1.8vw,26px);position:relative}
+.tile h3{font-size:clamp(17px,1.55vw,22px);font-weight:680;letter-spacing:-.01em;margin-bottom:8px}
+.tile p{color:var(--muted);font-size:clamp(14px,1.15vw,16.5px)}
+.tile .k{position:absolute;top:16px;right:18px;font-size:13px;color:#5F7392;font-variant-numeric:tabular-nums;font-weight:600}
+.ico{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* путь клиента */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin-top:clamp(26px,5vh,54px);border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--card)}
+.step{padding:clamp(14px,1.6vw,24px);border-right:1px solid var(--line);position:relative}
+.step:last-child{border-right:0}
+.step .s{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:650}
+.step h3{font-size:clamp(16px,1.5vw,21px);margin:8px 0 8px;font-weight:700;letter-spacing:-.01em}
+.step p{font-size:clamp(13px,1.05vw,15px);color:var(--muted)}
+.step:not(:last-child)::after{content:"";position:absolute;right:-9px;top:26px;width:16px;height:16px;background:var(--card);border-top:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg);z-index:2}
+.under{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font-size:13.5px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03)}
+
+/* две колонки с картинкой */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center}
+.shot{border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.45);background:#0B1020}
+.shot img{display:block;width:100%;height:auto}
+ul.pts{list-style:none;margin-top:clamp(18px,3vh,32px);display:grid;gap:clamp(10px,1.4vh,16px)}
+ul.pts li{padding-left:30px;position:relative;font-size:clamp(15.5px,1.4vw,20px);color:#D5DEEC;text-wrap:pretty}
+ul.pts li::before{content:"";position:absolute;left:0;top:.5em;width:14px;height:14px;border-radius:50%;background:var(--accent-soft);border:1.5px solid var(--accent)}
+ul.pts li b{color:#fff;font-weight:650}
+
+/* сторожа */
+.guards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1vw,14px);margin-top:clamp(22px,4vh,42px)}
+.guard{display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(13px,1.4vw,20px)}
+.guard .num{width:46px;height:46px;border-radius:13px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:760;font-size:19px}
+.guard h3{font-size:clamp(15.5px,1.35vw,19px);font-weight:680;margin-bottom:3px}
+.guard p{font-size:clamp(13.5px,1.08vw,15.5px);color:var(--muted)}
+.guard.big{grid-column:1/-1;background:linear-gradient(90deg,rgba(233,184,114,.16),rgba(233,184,114,.04));border-color:rgba(233,184,114,.35)}
+
+/* статусы */
+.pill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:650;padding:5px 11px;border-radius:999px;white-space:nowrap;letter-spacing:.01em}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--ok);background:rgba(62,207,142,.12)}
+.pill.pilot{color:var(--pilot);background:rgba(245,181,74,.12)}
+.pill.next{color:var(--next);background:rgba(127,178,255,.12)}
+.rows{margin-top:clamp(18px,3vh,30px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.row{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:clamp(11px,1.3vh,16px) clamp(14px,1.6vw,22px);border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .t{font-size:clamp(14.5px,1.25vw,18px);font-weight:600}
+.row .d{font-size:clamp(12.5px,1vw,14.5px);color:var(--muted);margin-top:2px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+
+/* дорожная карта */
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.3vw,18px);margin-top:clamp(26px,5vh,50px)}
+.road .tile{padding-top:54px}
+.road .tile::before{content:attr(data-n);position:absolute;top:16px;left:20px;font-size:26px;font-weight:760;color:var(--accent);letter-spacing:-.02em}
+
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(24px,4vh,42px)}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:600;font-size:clamp(14px,1.15vw,16.5px);transition:transform .15s ease,border-color .15s ease}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#1B1305;border-color:var(--accent)}
+.btn span{color:var(--muted);font-weight:500}
+.btn.primary span{color:#5A4520}
+
+/* навигация */
+.bar{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:50;transition:width .15s linear}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:grid;gap:9px;z-index:40}
+.dots button{width:9px;height:9px;border-radius:50%;border:0;background:rgba(255,255,255,.22);cursor:pointer;padding:0;transition:all .2s ease}
+.dots button.on{background:var(--accent);transform:scale(1.5)}
+.count,.hint{position:fixed;bottom:14px;font-size:12px;color:#8C9DB8;z-index:40;background:rgba(10,17,31,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:6px 12px;border-radius:999px;border:1px solid var(--line)}
+.count{left:calc(var(--pad) - 12px);font-variant-numeric:tabular-nums;letter-spacing:.05em}
+.hint{right:calc(var(--pad) - 12px);transition:opacity .4s ease}
+.hint.off{opacity:0;pointer-events:none}
+.brandrow{display:flex;align-items:center;gap:14px;margin-bottom:clamp(22px,4vh,40px);color:var(--muted);font-size:clamp(14px,1.2vw,17px);font-weight:600;letter-spacing:.02em}
+.brandrow svg{width:34px;height:34px}
+.brandrow i{width:1px;height:18px;background:var(--line);display:block}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.in .rv{opacity:1;transform:none}
+.in .rv:nth-child(2){transition-delay:.06s}.in .rv:nth-child(3){transition-delay:.12s}.in .rv:nth-child(4){transition-delay:.18s}.in .rv:nth-child(5){transition-delay:.24s}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+
+@media (max-width:1000px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step{border-bottom:1px solid var(--line)}
+  .step:not(:last-child)::after{display:none}
+  .split{grid-template-columns:1fr}
+  .shot{max-width:440px}
+  .road{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  html{scroll-snap-type:none}
+  section{min-height:auto;padding-top:56px;padding-bottom:56px}
+  section.hero{min-height:100svh}
+  .g3,.g2,.guards,.road{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .dots,.hint{display:none}
+  .row{grid-template-columns:1fr}
+  .count{bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<nav class="dots" id="dots" aria-label="Разделы"></nav>
+<div class="count" id="count"></div>
+<div class="hint">листать: стрелки или пробел</div>
+
+<!-- 1 -->
+<section class="hero" data-title="Начало">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="brandrow rv">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#E9B872" d="M24 2l4.2 13.6L41 9l-6.6 12.8L48 24l-13.6 2.2L41 39l-12.8-6.6L24 46l-4.2-13.6L7 39l6.6-12.8L0 24l13.6-2.2L7 9l12.8 6.6z"/><circle cx="24" cy="24" r="4.6" fill="#0A111F"/></svg>
+      Aster of Asia <i></i> Kalinka Thailand
+    </div>
+    <h1 class="rv">Экосистема, в которой <em class="a">клиент не теряется</em></h1>
+    <p class="lead rv">Сайты, ИИ-консьерж, приложения брокеров и партнёров и контроль каждого лида в одной системе. Построено, работает и готово к местному рынку Таиланда через LINE.</p>
+    <div class="stats rv">
+      <div class="stat"><div class="v">9&nbsp;592</div><div class="l">обращения в системе</div></div>
+      <div class="stat"><div class="v">418</div><div class="l">партнёров в двух брендах</div></div>
+      <div class="stat"><div class="v">1&nbsp;063</div><div class="l">проекта в каталоге</div></div>
+      <div class="stat"><div class="v">7</div><div class="l">языков, включая тайский</div></div>
+    </div>
+    <p class="note rv">Все числа в презентации взяты из боевой базы на 9 декабря 2026 года.</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section data-title="Платформа">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="n">02</span> Что построено</div>
+    <h2 class="wide rv">Одна платформа вместо десяти разрозненных сервисов</h2>
+    <p class="lead rv">Два бренда, одно юрлицо, один код. <b>Kalinka Thailand</b> работает с русскоязычными клиентами, <b>Aster of Asia</b> с международными и тайскими.</p>
+    <div class="grid g3 rv">
+      <div class="tile"><span class="k">01</span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div><h3>Сайты и каталог</h3><p>Проекты, цены, планировки и аналитика рынка на 7 языках. Сайт сам приводит клиента к заявке.</p></div>
+      <div class="tile"><span class="k">02</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.8 7L4 20l1.1-4.6A8 8 0 1121 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div><h3>ИИ-консьерж Алекс</h3><p>Отвечает клиенту за секунды в мессенджерах и по телефону, на его языке, круглосуточно.</p></div>
+      <div class="tile"><span class="k">03</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h6l4 6h6M4 18h6l4-6"/><path d="M17 9l3 3-3 3"/></svg></div><h3>Распределение и сроки</h3><p>Лид за минуты получает брокер нужного языка и бренда. Сроки реакции считает система.</p></div>
+      <div class="tile"><span class="k">04</span><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Приложение брокера</h3><p>Вся работа с клиентом в телефоне: iPhone, Android, Telegram, дальше LINE.</p></div>
+      <div class="tile"><span class="k">05</span><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20a5.5 5.5 0 0111 0M14 20a4.5 4.5 0 017.5-3.3"/></svg></div><h3>Партнёрская программа</h3><p>Кабинет, приложения и свой сайт для каждого партнёра. Партнёр видит путь своего клиента.</p></div>
+      <div class="tile"><span class="k">06</span><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Управление и аналитика</h3><p>Руководители продаж и партнёрской сети видят всё без таблиц: канбан, отчёты, качество звонков.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section data-title="Путь клиента">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="n">03</span> Путь клиента</div>
+    <h2 class="wide rv">От первого сообщения до сделки: ни одного разрыва</h2>
+    <div class="flow rv">
+      <div class="step"><div class="s">Шаг 1</div><h3>Источник</h3><p>Сайты, реклама, мессенджеры, партнёры, колл-центр, собственники</p></div>
+      <div class="step"><div class="s">Шаг 2</div><h3>Алекс</h3><p>Отвечает сразу, выясняет запрос, отправляет подборку</p></div>
+      <div class="step"><div class="s">Шаг 3</div><h3>Распределение</h3><p>Карусель по источнику, языку и бренду выбирает брокера</p></div>
+      <div class="step"><div class="s">Шаг 4</div><h3>Брокер</h3><p>Получает лид с пересказом диалога прямо в телефон</p></div>
+      <div class="step"><div class="s">Шаг 5</div><h3>Контроль</h3><p>Таймеры, напоминания, пересадка, сигнал руководителю</p></div>
+      <div class="step"><div class="s">Шаг 6</div><h3>Сделка</h3><p>Этапы, оплата, комиссия брокеру и партнёру</p></div>
+    </div>
+    <div class="under rv">
+      <span class="chip">Сайты на 7 языках</span><span class="chip">Реклама Meta и Google</span><span class="chip">WhatsApp</span><span class="chip">Telegram</span><span class="chip">LINE</span><span class="chip">418 партнёров</span><span class="chip">Колл-центр по холодным базам</span><span class="chip">Собственники и ресейлы</span>
+    </div>
+    <p class="lead rv">Каждый переход между шагами делает система, а не человек. Поэтому заявка не может «зависнуть между отделами».</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section data-title="Алекс">
+  <div class="glow g1"></div>
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="n">04</span> ИИ-консьерж</div>
+    <h2 class="wide rv">Алекс отвечает за секунды, на языке клиента, круглосуточно</h2>
+    <div class="grid g2 rv">
+      <div class="tile"><h3>Там, где клиенту удобно</h3><p>WhatsApp, Telegram и сайт в бою. LINE для тайского рынка в закрытом показе. Понимает текст, голосовые и фото.</p></div>
+      <div class="tile"><h3>Сразу даёт пользу</h3><p>Подбирает объекты из живого каталога и отправляет клиенту подборку ссылкой, не дожидаясь брокера.</p></div>
+      <div class="tile"><h3>Говорит голосом</h3><p>Принимает звонки в WhatsApp. Разговор расшифровывается и попадает в карточку сделки.</p></div>
+      <div class="tile"><h3>Передаёт брокеру готового клиента</h3><p>Кто клиент, что ищет, какой бюджет: брокер получает пересказ, а не «перезвоните по номеру». Ботов и спам Алекс отсекает до брокера.</p></div>
+    </div>
+    <p class="lead rv">Качество ответов Алекса проверяется каждый день автоматической выборкой диалогов.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section data-title="Лид не теряется">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="n">05</span> Главное</div>
+    <h2 class="wide rv">Лид не теряется: семь уровней защиты</h2>
+    <div class="guards rv">
+      <div class="guard"><div class="num">1</div><div><h3>Назначение за минуты</h3><p>13 каруселей: по источнику, языку и бренду. Отпуск брокера учитывается, очередь честная.</p></div></div>
+      <div class="guard"><div class="num">2</div><div><h3>Брокер точно узнал</h3><p>Уведомление в приложение и мессенджер. Не дошло: система досылает сама.</p></div></div>
+      <div class="guard"><div class="num">3</div><div><h3>Таймер первого касания</h3><p>Через час напоминание. Через два часа лид переходит следующему брокеру.</p></div></div>
+      <div class="guard"><div class="num">4</div><div><h3>Ночной дозор</h3><p>Ночью часы стоят, утром руководитель видит всё, что пришло и ждёт.</p></div></div>
+      <div class="guard"><div class="num">5</div><div><h3>Сигнал руководителю</h3><p>Никто не взял: руководитель продаж получает сделку поимённо, с кнопкой.</p></div></div>
+      <div class="guard"><div class="num">6</div><div><h3>«Не сейчас» не значит «нет»</h3><p>Отложенный спрос и прогрев возвращают клиента к брокеру в нужный срок.</p></div></div>
+      <div class="guard big"><div class="num">7</div><div><h3>Закрыть лид без объяснения нельзя</h3><p>Брокер обязан написать причину. Её видят руководитель и партнёр, который привёл клиента.</p></div></div>
+    </div>
+    <div class="facts rv"><div><b>2&nbsp;898</b> сделок прошли под таймерами</div><div><b>821</b> цепочка прогрева клиентов</div><div><b>13</b> каруселей распределения</div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section data-title="Брокер">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow rv"><span class="n">06</span> Брокер</div>
+      <h2 class="rv">Брокер работает с телефона</h2>
+      <ul class="pts rv">
+        <li><b>App Store, Google Play и Telegram.</b> Вход без пароля, один и тот же кабинет везде.</li>
+        <li><b>Лестница из 9 этапов сделки</b> и план дня: система подсказывает следующий шаг.</li>
+        <li><b>Подборка клиенту за минуту:</b> карта проектов, PDF, материалы застройщика. Создано 2&nbsp;049 подборок.</li>
+        <li><b>Голос вместо набора:</b> комментарий и ответ можно надиктовать.</li>
+        <li><b>Звонки и переписка в карточке сделки.</b> 2&nbsp;313 звонков в журнале, качество разбирает ИИ.</li>
+        <li><b>Стандарты и обучение встроены:</b> новый брокер входит в работу без наставника рядом.</li>
+      </ul>
+    </div>
+    <div class="shot rv"><img src="assets/broker-ru.jpg" alt="Приложение брокера Kalinka в Google Play" loading="lazy" width="1000" height="1000"></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section data-title="Партнёры">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow rv"><span class="n">07</span> Партнёрская сеть</div>
+      <h2 class="rv">418 партнёров приводят клиентов сами</h2>
+      <ul class="pts rv">
+        <li><b>Передать клиента: одна минута</b> в приложении, кабинете или боте.</li>
+        <li><b>Полная прозрачность:</b> партнёр видит каждый этап по своему клиенту и причину, если сделка закрыта.</li>
+        <li><b>Клиент закреплён за партнёром на 12 месяцев.</b> Это правило зашито в код, а не в договорённости.</li>
+        <li><b>Своя сеть:</b> партнёр приглашает других и видит дерево своей команды.</li>
+        <li><b>Свой сайт партнёра</b> под его именем: уже 22 сайта. Готовые материалы каждую неделю.</li>
+        <li><b>Холодные базы партнёров</b> прозванивает колл-центр: 4&nbsp;259 лидов от партнёров в системе.</li>
+      </ul>
+    </div>
+    <div class="shot rv"><img src="assets/kalinka-partner-ru.jpg" alt="Приложение партнёра Kalinka" loading="lazy" width="1000" height="1000"></div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section data-title="Управление">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="n">08</span> Управление</div>
+    <h2 class="wide rv">Руководитель видит всё, не открывая CRM</h2>
+    <div class="grid g3 rv">
+      <div class="tile"><h3>Руководитель продаж</h3><p>Канбан по этапам, недельные и месячные отчёты, сводки в мессенджер только по делу, прогноз сделок.</p></div>
+      <div class="tile"><h3>Руководитель партнёрской сети</h3><p>Центр партнёрки: сделки партнёров, диалоги с брокерами, рассылки, работа отдела продаж на просмотр.</p></div>
+      <div class="tile"><h3>Контроль качества</h3><p>ИИ слушает звонки и читает переписку, отмечает нарушения стандартов и сильные приёмы.</p></div>
+      <div class="tile"><h3>Обратная связь команды</h3><p>Брокер пишет идею или проблему из приложения, решение и ответ возвращаются ему туда же.</p></div>
+      <div class="tile"><h3>Мотивация</h3><p>Серии скорости, рекорды и моменты успеха в приложении: быстрый ответ клиенту становится привычкой.</p></div>
+      <div class="tile"><h3>CRM как хранилище</h3><p>Bitrix24 остаётся базой сделок. Работа идёт в наших интерфейсах, запись в CRM через надёжную очередь.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section data-title="Каталог и контент">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="n">09</span> Каталог и контент</div>
+    <h2 class="wide rv">Каталог и контент, которые продают сами</h2>
+    <div class="stats rv">
+      <div class="stat"><div class="v">1&nbsp;063</div><div class="l">проекта в каталоге</div></div>
+      <div class="stat"><div class="v">324</div><div class="l">застройщика</div></div>
+      <div class="stat"><div class="v">8<small>/</small>53</div><div class="l">городов и районов</div></div>
+      <div class="stat"><div class="v">1&nbsp;976</div><div class="l">статей на сайтах</div></div>
+    </div>
+    <div class="grid g3 rv">
+      <div class="tile"><h3>Аналитика рынка Бангкока</h3><p>589 проектов: цена метра и доходность аренды по районам. Данные обновляются каждые три дня и показаны прямо на карточке объекта.</p></div>
+      <div class="tile"><h3>Подборка для клиента</h3><p>Персональная страница с объектами, которую клиент открывает по ссылке и листает как каталог.</p></div>
+      <div class="tile"><h3>Виден поиску и ИИ</h3><p>Страницы открыты для Google и для ИИ-ассистентов. За видимостью следит автоматический сторож.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 -->
+<section data-title="Таиланд и LINE">
+  <div class="glow g2"></div>
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow rv"><span class="n">10</span> Местный рынок Таиланда</div>
+      <h2 class="rv">Тайский язык и LINE: <em class="a">готовы к запуску</em></h2>
+      <p class="lead rv">Местные брокеры, агентства и застройщики живут в LINE. Мы приходим к ним туда, где они уже работают.</p>
+      <div class="rows rv">
+        <div class="row"><div><div class="t">Тайский язык</div><div class="d">Сайт asterofasia.com/th и приложение партнёра на тайском</div></div><span class="pill ok">В бою</span></div>
+        <div class="row"><div><div class="t">Приложение Aster Partner</div><div class="d">Google Play опубликовано. App Store на ускоренной проверке Apple</div></div><span class="pill ok">В бою</span></div>
+        <div class="row"><div><div class="t">Алекс в LINE</div><div class="d">Понимает текст, фото и голосовые, ведёт диалог по-тайски</div></div><span class="pill pilot">Закрытый показ</span></div>
+        <div class="row"><div><div class="t">Брокер внутри LINE</div><div class="d">Вход через LINE, кабинет как мини-приложение, лиды и сроки приходят в LINE</div></div><span class="pill pilot">Построено, включается</span></div>
+        <div class="row"><div><div class="t">Тайская карусель</div><div class="d">Тайские лиды распределяются между брокерами с тайским языком</div></div><span class="pill pilot">Построено, включается</span></div>
+        <div class="row"><div><div class="t">Кабинет брокера Aster</div><div class="d">Для местных агентств: свои приложения в App Store и Google Play</div></div><span class="pill next">Следующий шаг</span></div>
+      </div>
+    </div>
+    <div class="shot rv"><img src="assets/aster-partner-th.jpg" alt="Приложение Aster Partner на тайском языке" loading="lazy" width="1000" height="1000"></div>
+  </div>
+</section>
+
+<!-- 11 -->
+<section data-title="Кому что даём">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="n">11</span> Кому что даём в Таиланде</div>
+    <h2 class="wide rv">Брокер, агентство и застройщик получают готовую инфраструктуру</h2>
+    <div class="grid g3 rv">
+      <div class="tile"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/></svg></div><h3>Местному брокеру</h3><p>Каталог с актуальными ценами, подборка клиенту за минуту, материалы на тайском и английском, всё в LINE и в приложении.</p></div>
+      <div class="tile"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14M9 21v-6h6v6"/></svg></div><h3>Агентству</h3><p>Партнёрская программа с прозрачным путём клиента, свой сайт под брендом агентства, закрепление клиента в системе.</p></div>
+      <div class="tile"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 012-2h7v18M13 9h5a2 2 0 012 2v10M8 8h1M8 12h1M8 16h1M17 14h.01M17 17h.01"/></svg></div><h3>Застройщику</h3><p>Проект сразу на 7 языках, в подборках брокеров и материалах 418 партнёров. Канал продаж, который не нужно строить самому.</p></div>
+    </div>
+    <p class="lead rv">Иностранному покупателю отвечают на его языке, тайскому на тайском. Система одна и та же.</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section data-title="Масштаб">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="n">12</span> Масштаб</div>
+    <h2 class="wide rv">Больше лидов, брокеров и партнёров: без перестройки</h2>
+    <div class="stats rv" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="stat"><div class="v">1&nbsp;693</div><div class="l">обращения за последние 30 дней</div></div>
+      <div class="stat"><div class="v">5&nbsp;481</div><div class="l">обращение за 90 дней, включая базы партнёров</div></div>
+      <div class="stat"><div class="v">3</div><div class="l">приложения в магазинах</div></div>
+    </div>
+    <div class="grid g3 rv">
+      <div class="tile"><h3>Новый брокер за день</h3><p>Учётная запись, место в карусели, обучение в приложении. Состав каруселей руководитель меняет сам, без программиста.</p></div>
+      <div class="tile"><h3>Новый партнёр за минуты</h3><p>Регистрация, договор онлайн, кабинет и приложение сразу после входа.</p></div>
+      <div class="tile"><h3>Всплеск заявок не страшен</h3><p>Облако Google растёт под нагрузку само. Запись в CRM идёт через очередь: заявка не теряется даже при сбое CRM.</p></div>
+      <div class="tile"><h3>Новый язык и рынок</h3><p>Тайский стал седьмым языком. Следующий добавляется тем же путём: словари, карусель, брокеры.</p></div>
+      <div class="tile"><h3>Рубильники</h3><p>Любая новая функция включается и выключается за минуту, без выката и без риска для работающей системы.</p></div>
+      <div class="tile"><h3>Предохранители</h3><p>Защита от ботов, потолки массовых действий, тревога руководителю при любом отклонении.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 -->
+<section data-title="Надёжность">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="n">13</span> Надёжность</div>
+    <h2 class="wide rv">Сделано как финтех, а не как сайт агентства</h2>
+    <div class="stats rv">
+      <div class="stat"><div class="v">2&nbsp;033</div><div class="l">изменения выкачено в бой</div></div>
+      <div class="stat"><div class="v">54&nbsp;000<small>+</small></div><div class="l">автоматических тестов</div></div>
+      <div class="stat"><div class="v">4&nbsp;126</div><div class="l">файлов с тестами</div></div>
+      <div class="stat"><div class="v">2</div><div class="l">уровня проверки кода с деньгами</div></div>
+    </div>
+    <div class="grid g3 rv">
+      <div class="tile"><h3>Деньги и доступ под особым контролем</h3><p>Комиссии, распределение лидов и права доступа проверяет независимый ревьюер. Тесты проверяются на прочность мутациями. После каждого выката идёт проверка боевого сайта.</p></div>
+      <div class="tile"><h3>Сторожа вместо надежды</h3><p>Система сама следит за собой: недоставленные уведомления, зависшие сделки, видимость в поиске. Тревога приходит раньше жалобы.</p></div>
+      <div class="tile"><h3>Всё в журнале</h3><p>Кто получил лид, почему, когда и что с ним сделал. Любое решение системы можно поднять и объяснить.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 -->
+<section data-title="Что дальше">
+  <div class="wrap">
+    <div class="eyebrow rv"><span class="n">14</span> Что дальше</div>
+    <h2 class="wide rv">Ближайшие шаги</h2>
+    <div class="road rv">
+      <div class="tile" data-n="1"><h3>Запуск LINE</h3><p>Алекс и кабинет брокера в LINE открываются для клиентов и брокеров Таиланда.</p></div>
+      <div class="tile" data-n="2"><h3>Aster Broker</h3><p>Приложения для местных брокеров и агентств в App Store и Google Play, с тайским языком.</p></div>
+      <div class="tile" data-n="3"><h3>Бангкок</h3><p>Аналитика рынка во всём продукте: каталог, районы, подборки, ответы Алекса.</p></div>
+      <div class="tile" data-n="4"><h3>Управляющие компании</h3><p>Отдельный продукт для управляющих компаний кондоминиумов. Сейчас в проектировании.</p></div>
+    </div>
+    <div class="legend rv"><span class="pill ok">В бою</span><span class="pill pilot">Построено, закрытый показ</span><span class="pill next">Следующий шаг</span></div>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="hero" data-title="Итог">
+  <div class="glow g1"></div><div class="glow g2"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Итог</div>
+    <h1 class="rv">Клиент не теряется.<br>Лид не теряется.<br><em class="a">Система готова к росту.</em></h1>
+    <p class="lead rv">Всё, что показано, можно открыть прямо сейчас.</p>
+    <div class="links rv">
+      <a class="btn primary" href="https://asterofasia.com" target="_blank" rel="noopener">asterofasia.com <span>международный сайт</span></a>
+      <a class="btn" href="https://asterofasia.com/th" target="_blank" rel="noopener">asterofasia.com/th <span>тайская версия</span></a>
+      <a class="btn" href="https://kalinka-thailand.ru" target="_blank" rel="noopener">kalinka-thailand.ru <span>русский сайт</span></a>
+      <a class="btn" href="https://kalinka-thailand.ru/nedvizhimost/thailand/bangkok" target="_blank" rel="noopener">Рынок Бангкока <span>аналитика</span></a>
+    </div>
+    <div class="links rv" style="margin-top:12px">
+      <a class="btn" href="https://apps.apple.com/app/id6819335537" target="_blank" rel="noopener">Kalinka Broker <span>App Store</span></a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=ru.kalinkathailand.broker" target="_blank" rel="noopener">Kalinka Broker <span>Google Play</span></a>
+      <a class="btn" href="https://apps.apple.com/app/id6829691025" target="_blank" rel="noopener">Kalinka Partner <span>App Store</span></a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=ru.kalinkathailand.partner" target="_blank" rel="noopener">Kalinka Partner <span>Google Play</span></a>
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.asterofasia.partner" target="_blank" rel="noopener">Aster Partner <span>Google Play</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('section')),dots=document.getElementById('dots'),bar=document.getElementById('bar'),count=document.getElementById('count'),cur=0;
+  var pad=function(n){return (n<10?'0':'')+n};
+  secs.forEach(function(s,i){
+    var b=document.createElement('button');b.title=s.getAttribute('data-title')||'';b.setAttribute('aria-label',b.title);
+    b.addEventListener('click',function(){go(i)});dots.appendChild(b);
+  });
+  function go(i){i=Math.max(0,Math.min(secs.length-1,i));secs[i].scrollIntoView({behavior:'smooth',block:'start'})}
+  var hint=document.querySelector('.hint');function mark(i){cur=i;if(i>0&&hint)hint.classList.add('off');[].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===i)});count.textContent=pad(i+1)+' / '+pad(secs.length)+'  '+(secs[i].getAttribute('data-title')||'')}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');if(e.intersectionRatio>=.5)mark(secs.indexOf(e.target))}})},{threshold:[.12,.5]});
+    secs.forEach(function(s){io.observe(s)});
+  }else{secs.forEach(function(s){s.classList.add('in')})}
+  mark(0);secs[0].classList.add('in');
+  addEventListener('scroll',function(){var h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+  addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    if(['ArrowDown','ArrowRight','PageDown',' '].indexOf(e.key)>-1){e.preventDefault();go(cur+1)}
+    else if(['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}else if(e.key==='End'){e.preventDefault();go(secs.length-1)}
+  });
+})();
+</script>
+</body>
+</html>
